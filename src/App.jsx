@@ -1,42 +1,40 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
-import ScrollProgress from './components/ScrollProgress'
-import BackToTop from './components/BackToTop'
+import Flow from './components/Flow'
 import Hero from './sections/Hero'
 import About from './sections/About'
-import Skills from './sections/Skills'
 import Experience from './sections/Experience'
-import Education from './sections/Education'
+import Skills from './sections/Skills'
 import Projects from './sections/Projects'
+import Education from './sections/Education'
 import Contact from './sections/Contact'
 import Footer from './components/Footer'
 
-function App() {
+export default function App() {
   const [theme, setTheme] = useState('dark')
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
-
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-950 text-gray-100' : 'bg-gray-50 text-gray-900'} transition-colors duration-300`}>
-      <ScrollProgress />
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+    <MotionConfig reducedMotion="user">
+      <Navbar theme={theme} toggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))} />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Education />
-        <Projects />
-        <Contact />
+        <div className="wrap">
+          <Flow>
+            <About />
+            <Experience />
+            <Skills />
+            <Projects />
+            <Education />
+            <Contact />
+          </Flow>
+        </div>
       </main>
       <Footer />
-      <BackToTop />
-    </div>
+    </MotionConfig>
   )
 }
-
-export default App
