@@ -5,7 +5,7 @@ import { FiMapPin } from 'react-icons/fi'
 
 export default function About() {
   const stats = [
-    { label: 'Years Experience', value: '3+' },
+    { label: 'Years Experience', value: '4+' },
     { label: 'Projects Completed', value: '10+' },
     { label: 'Technologies', value: '15+' },
   ]
@@ -29,12 +29,12 @@ export default function About() {
                 <span className="text-gray-600 dark:text-gray-400">Kathmandu, Nepal</span>
               </div>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base">
-                Detail-oriented Software Engineer with hands-on experience in SQL development, database design, and ETL processes within enterprise environments. Skilled in writing optimized queries, stored procedures, and functions to support high-performance applications. Experienced in Pentaho Data Integration for building reliable data pipelines. Strong analytical mindset with a solid academic background in Information Technology and a passion for solving complex data problems.
+                Database Administrator at F1Soft International Pvt. Ltd., with over four years of prior software engineering experience at CAS Total Solutions covering SQL development, database design, and ETL processes within enterprise environments. Skilled in writing optimized queries, stored procedures, and functions to support high-performance applications. Experienced in Pentaho Data Integration for building reliable data pipelines. Strong analytical mindset with a solid academic background in Information Technology and a passion for solving complex data problems.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <span className="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30">SQL Developer</span>
+                <span className="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30">Database Administrator</span>
                 <span className="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-300 border border-purple-500/30">ETL Specialist</span>
-                <span className="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-300 border border-pink-500/30">Backend Engineer</span>
+                <span className="px-3 py-1 rounded-full text-xs bg-pink-500/20 text-pink-300 border border-pink-500/30">SQL Developer</span>
                 <span className="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">Data Engineer</span>
               </div>
             </GlassCard>

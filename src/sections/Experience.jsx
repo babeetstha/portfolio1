@@ -4,9 +4,17 @@ import GlassCard from '../ui/GlassCard'
 
 const experiences = [
   {
+    role: 'Database Administrator',
+    company: 'F1Soft International Pvt. Ltd.',
+    duration: 'Nov 2026 – Present',
+    type: 'Full-time',
+    color: 'from-green-500 to-teal-500',
+    responsibilities: [],
+  },
+  {
     role: 'Software Engineer',
     company: 'CAS Total Solutions',
-    duration: 'Nov 2022 – Present',
+    duration: 'Oct 2022 – Nov 2026',
     type: 'Full-time',
     color: 'from-blue-500 to-purple-600',
     responsibilities: [

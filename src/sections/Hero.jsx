@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi'
 
 const roles = [
+  'Database Administrator',
   'Software Engineer',
   'SQL Developer',
   'Backend Developer',
@@ -91,7 +92,7 @@ export default function Hero() {
           transition={{ delay: 0.6, duration: 0.6 }}
           className="text-gray-600 dark:text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-8"
         >
-          Building efficient data-driven solutions with strong expertise in SQL, ETL, and backend systems.
+          Building efficient data-driven solutions with strong expertise in database administration, SQL, and ETL.
         </motion.p>
 
         {/* Buttons */}

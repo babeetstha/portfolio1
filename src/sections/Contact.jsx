@@ -12,8 +12,10 @@ export default function Contact() {
 
   const handleSubmit = e => {
     e.preventDefault()
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`)
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`)
+    window.location.href = `mailto:babeetstha@gmail.com?subject=${subject}&body=${body}`
     setSent(true)
-    setForm({ name: '', email: '', message: '' })
     setTimeout(() => setSent(false), 4000)
   }
 
@@ -124,7 +126,7 @@ export default function Contact() {
                   type="submit"
                   className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/25 hover:scale-[1.02] transition-all duration-200 flex items-center justify-center gap-2"
                 >
-                  <FiSend /> {sent ? 'Message Sent! ✓' : 'Send Message'}
+                  <FiSend /> {sent ? 'Opening your email app…' : 'Send Message'}
                 </button>
               </form>
             </GlassCard>
