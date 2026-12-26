@@ -29,7 +29,7 @@ export default function About() {
                 <span className="text-gray-600 dark:text-gray-400">Kathmandu, Nepal</span>
               </div>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base">
-                Database Administrator at F1Soft International Pvt. Ltd., with over four years of prior software engineering experience at CAS Total Solutions covering SQL development, database design, and ETL processes within enterprise environments. Skilled in writing optimized queries, stored procedures, and functions to support high-performance applications. Experienced in Pentaho Data Integration for building reliable data pipelines. Strong analytical mindset with a solid academic background in Information Technology and a passion for solving complex data problems.
+                Database Administrator at F1Soft International, responsible for database administration, performance tuning, replication, backup and disaster recovery across international sites. Before that, I spent 4+ years as a Software Engineer in enterprise banking, developing SQL and stored procedures on Oracle and Microsoft SQL Server, building ETL workflows in Pentaho, and supporting Finacle and Connect24. I combine a developer&apos;s understanding of how applications use data with a DBA&apos;s focus on availability, consistency and speed.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <span className="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30">Database Administrator</span>

@@ -9,7 +9,13 @@ const experiences = [
     duration: 'Nov 2026 – Present',
     type: 'Full-time',
     color: 'from-green-500 to-teal-500',
-    responsibilities: [],
+    responsibilities: [
+      'Administer, configure and maintain database servers across international sites',
+      'Monitor performance, tune queries and indexes, and manage capacity planning',
+      'Manage backups, disaster recovery, security and access controls across regions',
+      'Own replication setup, monitoring and troubleshooting to keep data consistent',
+      'Maintain and optimize databases and queries that support enterprise reporting',
+    ],
   },
   {
     role: 'Software Engineer',
