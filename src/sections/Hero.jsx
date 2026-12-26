@@ -109,7 +109,7 @@ export default function Hero() {
             View Projects
           </a>
           <a
-            href="#"
+            href="/Babit_Shrestha_CV.pdf" download
             className="px-8 py-3 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 text-white font-semibold hover:shadow-lg hover:shadow-purple-500/25 hover:scale-105 transition-all duration-200 flex items-center gap-2"
           >
             <FiDownload /> Download CV
