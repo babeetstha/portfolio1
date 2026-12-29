@@ -11,7 +11,7 @@ const SOUNDS = {
   chime: { name: 'Chime', length: 0.4, level: 0.18, wave: t => ring(t, 784, 13) + ring(t, 1175, 17) * 0.5 },
 }
 export const SOUND_NAMES = [...Object.entries(SOUNDS).map(([id, s]) => [id, s.name]), ['off', 'Off']]
-export const DEFAULT_SOUND = 'tap'
+export const DEFAULT_SOUND = 'pop'
 
 export function render(id, rate) {
   const { length, wave } = SOUNDS[id]
