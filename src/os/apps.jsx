@@ -18,7 +18,7 @@ const Drive = lazy(() => import('../drive/Drive'))
 function About({ openApp }) {
   return (
     <div className="about-app">
-      <img src="/portrait.webp" width="1000" height="1100" alt="3D cartoon portrait: dark hair, a beard and a green shirt, with arms crossed" />
+      <img src="/portrait.webp" width="1000" height="1100" alt="3D cartoon of a smiling developer in a green hoodie, round glasses and headphones" />
       <div>
         <h2>Babit Shrestha</h2>
         <p className="about-role">Database Administrator</p>

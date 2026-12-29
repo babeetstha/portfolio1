@@ -1,4 +1,5 @@
-import { DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { DirectionalLight, NeutralToneMapping, PerspectiveCamera, PMREMGenerator, Scene, WebGLRenderer } from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { makePerson } from '../drive/person'
 
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
@@ -6,18 +7,27 @@ const between = (a, b) => a + Math.random() * (b - a)
 const ease = t => t * t * (3 - 2 * t)
 
 /**
- * The character who lives on the desktop. He is drawn on a small canvas inside `el`,
+ * The character, on the desktop and on the page. He is drawn on a small canvas inside `el`,
  * and walking moves `el` itself, so only a small area is ever repainted.
  */
 export function createBuddy(el, canvas, { reduced }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true })
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
   renderer.shadowMap.enabled = true
+  renderer.toneMapping = NeutralToneMapping
+  renderer.toneMappingExposure = 1.05
   const scene = new Scene()
-  const { person, head, legs, eyes, setArm } = makePerson()
+  const { person, head, legs, eyes, mouth, setArm } = makePerson()
   scene.add(person)
-  scene.add(new HemisphereLight('#eef7f2', '#4a5a50', 1.9))
-  const key = new DirectionalLight('#ffe6bf', 2.6)
+  // Soft studio light from all around
+  const studio = new PMREMGenerator(renderer)
+  const room = new RoomEnvironment()
+  const surround = studio.fromScene(room, 0.04)
+  room.dispose()
+  studio.dispose()
+  scene.environment = surround.texture
+  scene.environmentIntensity = 0.6
+  const key = new DirectionalLight('#fff0d8', 2.3)
   key.position.set(-5, 9, 8)
   key.castShadow = true
   key.shadow.mapSize.set(1024, 1024)
@@ -96,6 +106,7 @@ export function createBuddy(el, canvas, { reduced }) {
       pitch = clamp((gaze[1] - (box.top + box.height * 0.25)) / 700, -0.4, 0.4)
     }
     if (waveFor) [yaw, pitch] = [0, 0]
+    mouth.scale.y = waveFor ? 1 + Math.sin(time * 13) * 0.35 : 1
     const quick = Math.min(1, dt * 5)
     head.rotation.y += (clamp(yaw - facing, -1.05, 1.05) - head.rotation.y) * quick
     head.rotation.x += (pitch - head.rotation.x) * quick
@@ -110,7 +121,7 @@ export function createBuddy(el, canvas, { reduced }) {
     // Wave
     waveFor = Math.max(0, waveFor - dt)
     wave = clamp(wave + (waveFor ? dt : -dt) * 2.6, 0, 1)
-    setArm(ease(wave), Math.sin(time * 9.5) * wave)
+    setArm(ease(wave), Math.sin(time * 9.5) * wave, Math.sin(phase) * gait)
   }
 
   function loop(now) {
@@ -170,6 +181,7 @@ export function createBuddy(el, canvas, { reduced }) {
         o.geometry?.dispose()
         o.material?.dispose()
       })
+      surround.dispose()
       renderer.dispose()
     },
   }

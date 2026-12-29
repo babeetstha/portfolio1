@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import LiveCharacter from '../components/LiveCharacter'
 import Section from '../components/Section'
 import { facts, summary } from '../data'
 
@@ -19,7 +20,7 @@ export default function About() {
           {summary.map(line => <motion.p key={line} variants={row}>{line}</motion.p>)}
         </motion.div>
         <div>
-          <img className="portrait" src="/portrait.webp" width="1000" height="1100" alt="3D cartoon portrait: dark hair, a beard and a green shirt, with arms crossed" loading="lazy" />
+          <LiveCharacter />
           <motion.dl className="facts" initial={initial} {...view}>
             {facts.map(([label, value]) => (
               <motion.div key={label} variants={row}>
