@@ -1,9 +1,11 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { FiBookOpen, FiDownload, FiGrid, FiMoon, FiSun, FiVolume2, FiVolumeX } from 'react-icons/fi'
+import { FiBookOpen, FiDownload, FiGrid, FiMoon, FiSun, FiSunrise, FiSunset, FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { links } from '../data'
 import { APPS } from './apps'
 import { DEFAULT_SOUND, SOUND_NAMES, playSound } from './click'
+import Himalaya from './Himalaya'
+import { SCENES } from './scenes'
 import Window from './Window'
 import { activeId, opened, reduce } from './windows'
 import './os.css'
@@ -43,29 +45,20 @@ function Clock() {
   return <time dateTime={now.toISOString()}>{now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time>
 }
 
-function Wallpaper() {
-  return (
-    <svg className="wall" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle className="wall-sun" cx="1240" cy="330" r="92" />
-      <path className="wall-far" d="M0 620 190 430l120 110 210-250 190 220 130-120 240 200 170-170 350 260v320H0Z" />
-      <path className="wall-snow" d="m520 290-76 91 42-14 30 26 34-30 46 14Z" />
-      <path className="wall-mid" d="M0 720c220-90 420-60 640-10s430 40 610-30 260-60 350-40v260H0Z" />
-      <path className="wall-near" d="M0 820c300-70 620-40 900-10s480 10 700-30v120H0Z" />
-    </svg>
-  )
-}
+const SCENE_ICONS = { dawn: FiSunrise, day: FiSun, dusk: FiSunset, night: FiMoon }
 
 /** The portfolio as a computer desktop. Every section is an app. */
-export default function Desktop({ theme, toggleTheme, onPage }) {
+export default function Desktop({ scene, choice, pickScene, toggleTheme, onPage }) {
   const [small, setSmall] = useState(isSmall)
   // About is open from the start, so the name, role and CV are there without a click.
   const [wins, dispatch] = useReducer(reduce, null, () => (isSmall() ? [] : [{ ...opened('about', APPS.about.size, screen()), x: 226 }]))
   const [full, setFull] = useState(null)
-  const [menu, setMenu] = useState(null) // 'start', 'sound' or nothing
+  const [menu, setMenu] = useState(null) // 'start', 'sound', 'scene' or nothing
   const [sound, setSound] = useState(readSound)
   const [ready, setReady] = useState(false)
   const start = useRef(null)
   const speaker = useRef(null)
+  const sky = useRef(null)
   const menuBox = useRef(null)
   const active = activeId(wins)
 
@@ -92,7 +85,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
 
   useEffect(() => {
     if (!menu) return
-    const opener = menu === 'start' ? start : speaker
+    const opener = { start, sound: speaker, scene: sky }[menu]
     menuBox.current?.querySelector('input:checked, button')?.focus()
     const onDown = e => {
       if (!menuBox.current?.contains(e.target) && !opener.current?.contains(e.target)) setMenu(null)
@@ -128,11 +121,12 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
     if (e.target.closest('button, a') && !e.target.closest('dialog')) playSound(sound)
   }
 
+  const SceneIcon = SCENE_ICONS[scene]
   const FullApp = full && APPS[full].View
 
   return (
     <div className="os" onClickCapture={onClick}>
-      <Wallpaper />
+      <Himalaya scene={scene} small={small} still={Boolean(full)} />
       <main className="os-desk">
         <div className="os-name">
           <h1>Babit Shrestha</h1>
@@ -146,7 +140,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
               <li key={id}>
                 <button type="button" onClick={() => openApp(id)}>
                   <span className={`tile is-${tint}`}><Icon aria-hidden="true" /></span>
-                  {name}
+                  <span className="icon-label">{name}</span>
                 </button>
               </li>
             )
@@ -180,11 +174,23 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
       )}
 
       {menu === 'sound' && (
-        <fieldset className="sound-menu" ref={menuBox} id="sound-menu">
+        <fieldset className="pick-menu" ref={menuBox} id="sound-menu">
           <legend>Click sound</legend>
           {SOUND_NAMES.map(([id, name]) => (
             <label key={id}>
               <input type="radio" name="click-sound" value={id} checked={sound === id} onChange={() => pickSound(id)} />
+              {name}
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      {menu === 'scene' && (
+        <fieldset className="pick-menu" ref={menuBox} id="scene-menu">
+          <legend>Time of day</legend>
+          {SCENES.map(({ id, name }) => (
+            <label key={id}>
+              <input type="radio" name="scene" value={id} checked={choice === id} onChange={() => pickScene(id)} />
               {name}
             </label>
           ))}
@@ -204,7 +210,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
           })}
         </div>
         <button type="button" className="to-page" onClick={onPage}><FiBookOpen aria-hidden="true" /> <span>Normal page</span></button>
-        <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Use light theme' : 'Use dark theme'}>{theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}</button>
+        <button type="button" ref={sky} className="icon-btn" aria-label="Time of day" title="Time of day" aria-expanded={menu === 'scene'} aria-controls="scene-menu" onClick={() => setMenu(menu === 'scene' ? null : 'scene')}><SceneIcon size={18} /></button>
         <button type="button" ref={speaker} className="icon-btn" aria-label="Click sound" title="Click sound" aria-expanded={menu === 'sound'} aria-controls="sound-menu" onClick={() => setMenu(menu === 'sound' ? null : 'sound')}>{sound === 'off' ? <FiVolumeX size={18} /> : <FiVolume2 size={18} />}</button>
         <Clock />
       </footer>

@@ -21,7 +21,7 @@ const HELP = [
   ['open <app>', 'open an app, such as open projects'],
   ['cv', 'open my CV'],
   ['whoami', 'who this computer belongs to'],
-  ['theme', 'switch between light and dark'],
+  ['theme', 'switch between day and night'],
   ['SELECT ...', 'query my career, such as SELECT * FROM skills;'],
   ['clear', 'clear the screen'],
 ]
@@ -94,7 +94,7 @@ export function run(line, cwd, apps) {
     case 'pwd':
       return { text: `~${cwd.map(p => `/${p}`).join('')}` }
     case 'theme':
-      return { text: 'Switched the theme', action: { theme: true } }
+      return { text: 'Switched the time of day', action: { theme: true } }
     case 'date':
       return { text: new Date().toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short' }) }
     case 'echo':
