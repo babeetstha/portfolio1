@@ -158,7 +158,7 @@ export default function Replication() {
           })}
         </div>
       </div>
-      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up.</figcaption>
+      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up. Or <a href="#play">take a one-minute shift on call</a>.</figcaption>
     </figure>
   )
 }

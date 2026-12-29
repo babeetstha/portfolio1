@@ -6,6 +6,7 @@ import Hero from './sections/Hero'
 import About from './sections/About'
 import Experience from './sections/Experience'
 import Skills from './sections/Skills'
+import OnCall from './sections/OnCall'
 import Projects from './sections/Projects'
 import Education from './sections/Education'
 import Contact from './sections/Contact'
@@ -28,6 +29,7 @@ export default function App() {
             <About />
             <Experience />
             <Skills />
+            <OnCall />
             <Projects />
             <Education />
             <Contact />
