@@ -127,7 +127,7 @@ export function createBuddy(el, canvas, { reduced }) {
 
   function loop(now) {
     frame = requestAnimationFrame(loop)
-    const dt = Math.min(0.05, (now - last) / 1000)
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)) // a frame can be stamped before the loop started
     last = now
     step(dt)
     draw()
