@@ -18,14 +18,17 @@ export default function About() {
         <motion.div className="about-text" initial={initial} {...view}>
           {summary.map(line => <motion.p key={line} variants={row}>{line}</motion.p>)}
         </motion.div>
-        <motion.dl className="facts" initial={initial} {...view}>
-          {facts.map(([label, value]) => (
-            <motion.div key={label} variants={row}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </motion.div>
-          ))}
-        </motion.dl>
+        <div>
+          <img className="portrait" src="/portrait.webp" width="1000" height="1100" alt="3D cartoon portrait: dark hair, a beard and a green shirt, with arms crossed" loading="lazy" />
+          <motion.dl className="facts" initial={initial} {...view}>
+            {facts.map(([label, value]) => (
+              <motion.div key={label} variants={row}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+        </div>
       </div>
     </Section>
   )

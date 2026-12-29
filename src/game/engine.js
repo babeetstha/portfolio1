@@ -1,6 +1,7 @@
 // Rules of the "On call" game, kept free of React so they can be tested alone.
 
-export const SHIFT = 60
+export const SHIFT = 30
+export const GOAL = 8 // alerts to fix to pass the shift
 export const NAMES = ['Payments', 'Accounts', 'Orders', 'Reports']
 
 export const TOOLS = [
@@ -89,10 +90,7 @@ export function uptime(game) {
 }
 
 export function verdict(game) {
-  const up = uptime(game)
   if (!game.fixed) return 'The pager rang all night'
-  if (up === 100) return 'Nobody noticed a thing'
-  if (up >= 95) return 'A solid shift'
-  if (up >= 85) return 'A rough night'
-  return 'Good thing there are backups'
+  if (game.fixed < GOAL) return 'Good thing there are backups'
+  return uptime(game) === 100 ? 'Nobody noticed a thing' : 'A solid shift'
 }
