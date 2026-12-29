@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { FiX } from 'react-icons/fi'
-import { createBuddy } from './buddy'
+import { createBuddy } from './character'
 
 // What he says, in turn, each time someone clicks him.
 const LINES = [
