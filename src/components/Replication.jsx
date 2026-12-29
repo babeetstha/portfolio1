@@ -159,7 +159,7 @@ export default function Replication() {
           })}
         </div>
       </div>
-      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up.<span className="to-drive"> Or <a href="#play">drive through my career</a>.</span></figcaption>
+      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up.</figcaption>
     </figure>
   )
 }

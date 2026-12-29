@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- the app list lives beside the small views it names */
-import { Suspense, lazy, useState } from 'react'
+import { Component, Suspense, lazy, useState } from 'react'
 import {
   FiActivity, FiAward, FiBriefcase, FiDatabase, FiDownload, FiFileText, FiFolder, FiGithub, FiLinkedin, FiMail,
   FiMap, FiPlay, FiShare2, FiTerminal, FiUser, FiZap,
@@ -137,9 +137,29 @@ function Shift() {
   )
 }
 
+class Guard extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="os-loading" role="alert">
+        <p>The game couldn't load. Refresh the page to try again.</p>
+        <button type="button" className="btn" onClick={this.props.onClose}>Close</button>
+      </div>
+    )
+  }
+}
+
 // The 3D world fills the screen itself, so it opens without a window.
 function DriveApp({ closeApp }) {
-  return <Suspense fallback={<p className="os-loading" role="status">Loading the world…</p>}><Drive onClose={closeApp} /></Suspense>
+  return (
+    <Guard onClose={closeApp}>
+      <Suspense fallback={<p className="os-loading" role="status">Loading the world…</p>}><Drive onClose={closeApp} /></Suspense>
+    </Guard>
+  )
 }
 
 /** Every app: name, icon, tile colour, window size and what goes inside. */

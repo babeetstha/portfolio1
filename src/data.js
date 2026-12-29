@@ -7,7 +7,6 @@ export const links = {
 }
 
 export const navLinks = [
-  { label: 'Drive', id: 'play' },
   { label: 'About', id: 'about' },
   { label: 'Experience', id: 'experience' },
   { label: 'Skills', id: 'skills' },
@@ -73,7 +72,7 @@ export const skillGroups = [
   { title: 'Programming and tools', skills: ['Python', 'Bash Scripting', 'JavaScript', 'C / C++', 'GitHub'] },
   { title: 'ETL and integration', skills: ['Data Pipelines', 'Data Transformation', 'Pentaho Data Integration'] },
   { title: 'SQL', skills: ['Stored Procedures', 'Subqueries & CTEs', 'Complex Queries & Joins', 'Query Optimization'] },
-  { title: 'Databases', skills: ['MS SQL Server', 'Oracle'] },
+  { title: 'Databases', skills: ['MS SQL Server', 'Oracle', 'PostgreSQL', 'MySQL'] },
 ]
 
 // Each pair joins skills in neighbouring groups, left to right.
@@ -87,12 +86,20 @@ export const skillEdges = [
   ['Pentaho Data Integration', 'Complex Queries & Joins'],
   ['Stored Procedures', 'MS SQL Server'],
   ['Stored Procedures', 'Oracle'],
+  ['Stored Procedures', 'PostgreSQL'],
+  ['Stored Procedures', 'MySQL'],
   ['Subqueries & CTEs', 'MS SQL Server'],
   ['Subqueries & CTEs', 'Oracle'],
+  ['Subqueries & CTEs', 'PostgreSQL'],
+  ['Subqueries & CTEs', 'MySQL'],
   ['Complex Queries & Joins', 'MS SQL Server'],
   ['Complex Queries & Joins', 'Oracle'],
+  ['Complex Queries & Joins', 'PostgreSQL'],
+  ['Complex Queries & Joins', 'MySQL'],
   ['Query Optimization', 'MS SQL Server'],
   ['Query Optimization', 'Oracle'],
+  ['Query Optimization', 'PostgreSQL'],
+  ['Query Optimization', 'MySQL'],
 ]
 
 export const projects = [

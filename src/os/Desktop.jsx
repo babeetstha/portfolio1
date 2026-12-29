@@ -1,14 +1,22 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { FiBookOpen, FiDownload, FiGrid, FiMoon, FiSun } from 'react-icons/fi'
+import { FiBookOpen, FiDownload, FiGrid, FiMoon, FiSun, FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { links } from '../data'
 import { APPS } from './apps'
+import { playClick } from './click'
 import Window from './Window'
 import { activeId, opened, reduce } from './windows'
 import './os.css'
 
 const ICONS = Object.keys(APPS).filter(id => !APPS[id].hidden)
 const screen = () => ({ w: window.innerWidth, h: window.innerHeight })
+const readSound = () => {
+  try {
+    return localStorage.getItem('desktop-sound') !== 'off'
+  } catch {
+    return true
+  }
+}
 const isSmall = () => window.innerWidth < 760
 
 function Clock() {
@@ -39,6 +47,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
   const [wins, dispatch] = useReducer(reduce, null, () => (isSmall() ? [] : [{ ...opened('about', APPS.about.size, screen()), x: 226 }]))
   const [full, setFull] = useState(null)
   const [menu, setMenu] = useState(false)
+  const [sound, setSound] = useState(readSound)
   const start = useRef(null)
   const menuBox = useRef(null)
   const active = activeId(wins)
@@ -82,10 +91,23 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
     else dispatch({ type: 'focus', id })
   }
 
+  const toggleSound = () => {
+    if (!sound) playClick()
+    setSound(!sound)
+    try {
+      localStorage.setItem('desktop-sound', sound ? 'off' : 'on')
+    } catch { /* the choice just isn't remembered */ }
+  }
+
+  // One listener covers every icon, folder and button. The driving game has its own sounds.
+  const onClick = e => {
+    if (sound && e.target.closest('button, a') && !e.target.closest('dialog')) playClick()
+  }
+
   const FullApp = full && APPS[full].View
 
   return (
-    <div className="os">
+    <div className="os" onClickCapture={onClick}>
       <Wallpaper />
       <main className="os-desk">
         <div className="os-name">
@@ -146,6 +168,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
         </div>
         <button type="button" className="to-page" onClick={onPage}><FiBookOpen aria-hidden="true" /> <span>Normal page</span></button>
         <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Use light theme' : 'Use dark theme'}>{theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}</button>
+        <button type="button" className="icon-btn" onClick={toggleSound} aria-pressed={sound} aria-label="Click sounds" title={sound ? 'Turn click sounds off' : 'Turn click sounds on'}>{sound ? <FiVolume2 size={18} /> : <FiVolumeX size={18} />}</button>
         <Clock />
       </footer>
       {FullApp && <FullApp closeApp={() => setFull(null)} />}

@@ -69,6 +69,7 @@
 .start-menu .tile { width: 34px; height: 34px; border-radius: 8px; }
 .start-menu .tile svg { width: 18px; height: 18px; }
 .start-menu > div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.os-loading .btn { margin-top: .8rem; }
 .os-loading { position: absolute; z-index: 9001; left: 50%; top: 40%; transform: translateX(-50%); padding: 1rem 1.5rem; background: var(--bg); border: 1.5px solid var(--edge); border-radius: 8px; }
 
 /* Apps */
@@ -85,7 +86,6 @@
 .jobs-app ul { margin-top: .8rem; padding-left: 1.1rem; list-style: disc; }
 .jobs-app ul li { padding: .2rem 0; }
 .jobs-app ul li::marker { color: var(--amber-text); }
-.win .to-drive { display: none; }
 .win .hint { margin-top: 0; }
 .files { align-content: start; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; min-height: 100%; }
 .files button { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 48px; padding: .5rem .75rem; text-align: left; font-weight: 600; line-height: 1.25; border-radius: 6px; }
@@ -165,7 +165,7 @@
   .start span, .to-page span, .tasks span { display: none; }
   .start, .tasks button, .to-page { width: 46px; padding: 0; }
   .win-body { padding: 18px 16px 24px; }
-  .taskbar { padding-right: 14px; gap: 6px; }
+  .taskbar { padding-right: 14px; gap: 4px; }
 }
 /* Phones held sideways */
 @media (max-height: 480px) and (max-width: 940px) {
