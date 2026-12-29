@@ -1,23 +1,38 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { Component, Suspense, lazy, useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { FiBookOpen, FiDownload, FiGrid, FiMoon, FiSun, FiVolume2, FiVolumeX } from 'react-icons/fi'
 import { links } from '../data'
 import { APPS } from './apps'
-import { playClick } from './click'
+import { DEFAULT_SOUND, SOUND_NAMES, playSound } from './click'
 import Window from './Window'
 import { activeId, opened, reduce } from './windows'
 import './os.css'
+
+// The character needs the 3D library, so he arrives after the desktop is ready.
+const Buddy = lazy(() => import('./Buddy'))
 
 const ICONS = Object.keys(APPS).filter(id => !APPS[id].hidden)
 const screen = () => ({ w: window.innerWidth, h: window.innerHeight })
 const readSound = () => {
   try {
-    return localStorage.getItem('desktop-sound') !== 'off'
+    const saved = localStorage.getItem('desktop-sound')
+    return SOUND_NAMES.some(([id]) => id === saved) ? saved : DEFAULT_SOUND
   } catch {
-    return true
+    return DEFAULT_SOUND
   }
 }
 const isSmall = () => window.innerWidth < 760
+
+/** Hides a decoration that fails instead of taking the desktop down with it. */
+class Optional extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 
 function Clock() {
   const [now, setNow] = useState(() => new Date())
@@ -46,14 +61,16 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
   // About is open from the start, so the name, role and CV are there without a click.
   const [wins, dispatch] = useReducer(reduce, null, () => (isSmall() ? [] : [{ ...opened('about', APPS.about.size, screen()), x: 226 }]))
   const [full, setFull] = useState(null)
-  const [menu, setMenu] = useState(false)
+  const [menu, setMenu] = useState(null) // 'start', 'sound' or nothing
   const [sound, setSound] = useState(readSound)
+  const [ready, setReady] = useState(false)
   const start = useRef(null)
+  const speaker = useRef(null)
   const menuBox = useRef(null)
   const active = activeId(wins)
 
   const openApp = useCallback(id => {
-    setMenu(false)
+    setMenu(null)
     if (APPS[id].full) setFull(id)
     else dispatch({ type: 'open', id, size: APPS[id].size, screen: screen() })
   }, [])
@@ -68,15 +85,22 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
   }, [])
 
   useEffect(() => {
+    if (navigator.connection?.saveData) return
+    const timer = setTimeout(() => setReady(true), 900)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
     if (!menu) return
-    menuBox.current?.querySelector('button')?.focus()
+    const opener = menu === 'start' ? start : speaker
+    menuBox.current?.querySelector('input:checked, button')?.focus()
     const onDown = e => {
-      if (!menuBox.current?.contains(e.target) && !start.current?.contains(e.target)) setMenu(false)
+      if (!menuBox.current?.contains(e.target) && !opener.current?.contains(e.target)) setMenu(null)
     }
     const onKey = e => {
       if (e.key !== 'Escape') return
-      setMenu(false)
-      start.current?.focus()
+      setMenu(null)
+      opener.current?.focus()
     }
     window.addEventListener('pointerdown', onDown)
     window.addEventListener('keydown', onKey)
@@ -91,17 +115,17 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
     else dispatch({ type: 'focus', id })
   }
 
-  const toggleSound = () => {
-    if (!sound) playClick()
-    setSound(!sound)
+  const pickSound = id => {
+    setSound(id)
+    playSound(id)
     try {
-      localStorage.setItem('desktop-sound', sound ? 'off' : 'on')
+      localStorage.setItem('desktop-sound', id)
     } catch { /* the choice just isn't remembered */ }
   }
 
   // One listener covers every icon, folder and button. The driving game has its own sounds.
   const onClick = e => {
-    if (sound && e.target.closest('button, a') && !e.target.closest('dialog')) playClick()
+    if (e.target.closest('button, a') && !e.target.closest('dialog')) playSound(sound)
   }
 
   const FullApp = full && APPS[full].View
@@ -114,6 +138,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
           <h1>Babit Shrestha</h1>
           <p>Database Administrator</p>
         </div>
+        {ready && <Optional><Suspense fallback={null}><Buddy wins={wins} small={small} hidden={Boolean(full)} openApp={openApp} /></Suspense></Optional>}
         <ul className="icons" aria-label="Apps">
           {ICONS.map(id => {
             const { name, Icon, tint } = APPS[id]
@@ -139,7 +164,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
         </AnimatePresence>
       </main>
 
-      {menu && (
+      {menu === 'start' && (
         <div className="start-menu" ref={menuBox} id="start-menu">
           <ul>
             {Object.keys(APPS).map(id => {
@@ -154,8 +179,20 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
         </div>
       )}
 
+      {menu === 'sound' && (
+        <fieldset className="sound-menu" ref={menuBox} id="sound-menu">
+          <legend>Click sound</legend>
+          {SOUND_NAMES.map(([id, name]) => (
+            <label key={id}>
+              <input type="radio" name="click-sound" value={id} checked={sound === id} onChange={() => pickSound(id)} />
+              {name}
+            </label>
+          ))}
+        </fieldset>
+      )}
+
       <footer className="taskbar">
-        <button type="button" ref={start} className="start" aria-expanded={menu} aria-controls="start-menu" onClick={() => setMenu(!menu)}><FiGrid aria-hidden="true" /> <span>Start</span></button>
+        <button type="button" ref={start} className="start" aria-expanded={menu === 'start'} aria-controls="start-menu" onClick={() => setMenu(menu === 'start' ? null : 'start')}><FiGrid aria-hidden="true" /> <span>Start</span></button>
         <div className="tasks" role="group" aria-label="Open windows">
           {wins.map(({ id, min }) => {
             const { name, Icon } = APPS[id]
@@ -168,7 +205,7 @@ export default function Desktop({ theme, toggleTheme, onPage }) {
         </div>
         <button type="button" className="to-page" onClick={onPage}><FiBookOpen aria-hidden="true" /> <span>Normal page</span></button>
         <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Use light theme' : 'Use dark theme'}>{theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}</button>
-        <button type="button" className="icon-btn" onClick={toggleSound} aria-pressed={sound} aria-label="Click sounds" title={sound ? 'Turn click sounds off' : 'Turn click sounds on'}>{sound ? <FiVolume2 size={18} /> : <FiVolumeX size={18} />}</button>
+        <button type="button" ref={speaker} className="icon-btn" aria-label="Click sound" title="Click sound" aria-expanded={menu === 'sound'} aria-controls="sound-menu" onClick={() => setMenu(menu === 'sound' ? null : 'sound')}>{sound === 'off' ? <FiVolumeX size={18} /> : <FiVolume2 size={18} />}</button>
         <Clock />
       </footer>
       {FullApp && <FullApp closeApp={() => setFull(null)} />}

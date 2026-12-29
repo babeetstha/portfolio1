@@ -24,6 +24,7 @@ export default function Replication() {
   // Keep the wires attached to the boxes at any size.
   useEffect(() => {
     const draw = () => {
+      if (!box.current) return // a last resize can arrive while the window closes
       const b = box.current.getBoundingClientRect()
       const k = box.current.offsetWidth / b.width || 1 // undoes a window's opening zoom
       const p = primary.current.getBoundingClientRect()
@@ -61,6 +62,7 @@ export default function Replication() {
       setView({ primary: state.primary, replicas: state.replicas.map(({ online, row }) => ({ online, row })) })
 
     const tick = now => {
+      if (!box.current) return
       frame = requestAnimationFrame(tick)
       const dt = last ? Math.min(64, now - last) : 0
       last = now

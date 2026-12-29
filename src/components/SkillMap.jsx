@@ -11,6 +11,7 @@ export default function SkillMap() {
 
   useEffect(() => {
     const draw = () => {
+      if (!box.current) return // a last resize can arrive while the window closes
       const b = box.current.getBoundingClientRect()
       // A window that is still zooming open is measured small, so scale back up.
       const k = box.current.offsetWidth / b.width || 1

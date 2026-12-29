@@ -10,10 +10,22 @@
 .wall-near { fill: var(--near); }
 
 .os-desk { position: relative; min-height: 0; }
-.os-name { position: absolute; right: clamp(18px, 4vw, 56px); bottom: clamp(18px, 4vh, 40px); text-align: right; pointer-events: none; }
+.os-name { position: absolute; right: clamp(18px, 4vw, 56px); top: clamp(18px, 5vh, 44px); text-align: right; pointer-events: none; }
 .os-name h1 { font-size: clamp(2rem, 3.6vw, 4rem); line-height: 1; font-weight: 800; letter-spacing: -.025em; }
 .os-name p { margin-top: .5rem; font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 600; font-stretch: 125%; color: #10201b; }
 .dark .os-name p { color: var(--amber); }
+
+/* The character on the hill */
+.buddy { position: absolute; left: 0; bottom: 10px; will-change: transform; }
+.buddy canvas { position: relative; display: block; width: 100%; height: 100%; pointer-events: none; }
+.buddy-shadow { position: absolute; left: 31%; right: 31%; bottom: 1%; height: 7%; border-radius: 50%; background: #06100c; opacity: .38; filter: blur(4px); }
+.buddy-hit { position: absolute; left: 27%; right: 27%; top: 4%; bottom: 2%; border-radius: 10px; }
+.bubble { position: absolute; right: 22%; bottom: 97%; width: 264px; padding: .8rem 2.8rem .85rem 1rem; background: #f4f7f3; color: #10201b; border-radius: 12px; line-height: 1.4; font-weight: 550; box-shadow: 0 10px 24px -10px #00000080; }
+.bubble::after { content: ''; position: absolute; right: 52px; bottom: -11px; border: 6px solid transparent; border-top-color: #f4f7f3; border-right-color: #f4f7f3; }
+.bubble-go { min-height: 44px; margin-top: .55rem; padding: 0 1rem; background: #ffb531; color: #1c1300; font-weight: 700; border-radius: 6px; }
+.bubble-go:hover { background: #ffc661; }
+.bubble-x { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; color: #4a5a50; }
+.bubble-x:hover { color: #10201b; }
 
 .icons { position: absolute; inset: 14px auto 14px 14px; display: grid; grid-template-rows: repeat(auto-fill, 100px); grid-auto-flow: column; grid-auto-columns: 96px; align-content: start; }
 .icons button { display: grid; justify-items: center; align-content: center; gap: 6px; width: 96px; height: 100px; padding: 6px 2px; font-size: .95rem; font-weight: 600; line-height: 1.2; border-radius: 8px; }
@@ -71,6 +83,12 @@
 .start-menu > div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .os-loading .btn { margin-top: .8rem; }
 .os-loading { position: absolute; z-index: 9001; left: 50%; top: 40%; transform: translateX(-50%); padding: 1rem 1.5rem; background: var(--bg); border: 1.5px solid var(--edge); border-radius: 8px; }
+
+.sound-menu { position: absolute; z-index: 9000; right: 12px; bottom: 64px; min-width: 190px; padding: 8px 8px 10px; background: var(--bg); border: 1.5px solid var(--edge); border-radius: 10px; box-shadow: 0 18px 40px -12px #00000073; }
+.sound-menu legend { float: left; width: 100%; padding: .4rem .7rem; font-weight: 650; color: var(--muted); }
+.sound-menu label { clear: both; display: flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0 .7rem; font-weight: 600; border-radius: 6px; cursor: pointer; }
+.sound-menu label:hover { background: var(--raised); }
+.sound-menu input { width: 20px; height: 20px; accent-color: var(--amber); }
 
 /* Apps */
 .about-app { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 28px; }
@@ -160,6 +178,8 @@
 @media (max-width: 759px) {
   .os-name { left: 20px; right: 20px; top: 22px; bottom: auto; text-align: left; }
   .os-name h1 { font-size: clamp(2rem, 9.5vw, 3rem); }
+  .bubble { right: 82%; bottom: 22%; width: min(195px, calc(100vw - 205px)); }
+  .bubble::after { right: -11px; bottom: 26px; border-color: transparent transparent #f4f7f3 #f4f7f3; }
   .icons { inset: 128px 10px auto; grid-template: none; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; gap: 8px 0; }
   .icons button { width: 100%; }
   .start span, .to-page span, .tasks span { display: none; }

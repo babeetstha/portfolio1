@@ -41,10 +41,14 @@ export function makePerson() {
   }
 
   // Legs and shoes
-  for (const x of [-0.42, 0.42]) {
-    limb(person, dark, [x, 0.5, 0], [x, 1.7, 0], 0.4)
-    put(person, new RoundedBoxGeometry(0.66, 0.36, 1.1, 4, 0.16), paint('#3a2c22'), x, 0.18, 0.16)
-  }
+  const legs = [-0.42, 0.42].map(x => {
+    const leg = new Group()
+    leg.position.set(x, 1.9, 0) // swings from the hip
+    person.add(leg)
+    limb(leg, dark, [0, -1.4, 0], [0, -0.2, 0], 0.4)
+    put(leg, new RoundedBoxGeometry(0.66, 0.36, 1.1, 4, 0.16), paint('#3a2c22'), 0, -1.72, 0.16)
+    return leg
+  })
 
   // Shirt
   put(person, new RoundedBoxGeometry(2.05, 2.35, 1.2, 8, 0.5), shirt, 0, 2.95, 0)
@@ -69,22 +73,52 @@ export function makePerson() {
   put(person, new TorusGeometry(0.42, 0.12, 10, 28), shirt, 0, 4.1, 0).rotation.x = Math.PI / 2
 
   // Crossed arms: one forearm lies over the other
-  for (const side of [-1, 1]) limb(person, shirt, [side * 1.05, 3.72, 0], [side * 1.28, 2.62, 0.35], 0.36)
-  limb(person, shirt, [1.24, 2.56, 0.42], [-0.42, 2.72, 0.92], 0.29)
+  limb(person, shirt, [-1.05, 3.72, 0], [-1.28, 2.62, 0.35], 0.36)
   limb(person, shirt, [-1.24, 2.56, 0.42], [0.35, 2.86, 0.78], 0.29)
-  limb(person, seam, [-0.42, 2.72, 0.92], [-0.5, 2.73, 0.94], 0.31)
-  ball(person, skin, -0.92, 2.8, 0.92, 0.27, 0.2, 0.17)
-  for (let i = 0; i < 3; i++) limb(person, skin, [-1.02, 2.92 - i * 0.12, 0.96], [-1.26, 3.0 - i * 0.13, 0.82], 0.065)
   ball(person, skin, 0.78, 2.98, 0.74, 0.22, 0.17, 0.16)
+
+  // The front arm can leave the crossed pose to wave.
+  const shoulder = new Vector3(1.05, 3.72, 0)
+  const upper = new Group()
+  const fore = new Group()
+  person.add(upper, fore)
+  const UPPER = 1.17
+  limb(upper, shirt, [0, 0, 0], [0, UPPER, 0], 0.36)
+  limb(fore, shirt, [0, 0, 0], [0, 1.72, 0], 0.29)
+  limb(fore, seam, [0, 1.7, 0], [0, 1.78, 0], 0.31)
+  ball(fore, skin, 0, 2.2, 0, 0.2, 0.27, 0.15)
+  for (let i = 0; i < 4; i++) limb(fore, skin, [-0.14 + i * 0.09, 2.36, 0], [-0.2 + i * 0.13, 2.6 - Math.abs(i - 1.5) * 0.04, 0], 0.055)
+  limb(fore, skin, [-0.14, 2.12, 0], [-0.32, 2.3, 0.02], 0.06)
+  const crossed = [new Vector3(0.23, -1.1, 0.35).normalize(), new Vector3(-1.66, 0.16, 0.5).normalize()]
+  const raised = [new Vector3(0.8, -0.5, 0.4).normalize(), new Vector3()]
+  const along = new Vector3()
+  /** wave runs from 0 (arms crossed) to 1 (hand up); swing tilts the raised hand. */
+  const setArm = (wave, swing = 0) => {
+    raised[1].set(0.28 + swing * 0.34, 0.95, 0.16).normalize()
+    along.lerpVectors(crossed[0], raised[0], wave).normalize()
+    upper.position.copy(shoulder)
+    upper.quaternion.setFromUnitVectors(up, along)
+    fore.position.copy(shoulder).addScaledVector(along, UPPER)
+    // Bow the path forwards so the arm passes in front of the chest.
+    along.lerpVectors(crossed[1], raised[1], wave)
+    along.z += Math.sin(wave * Math.PI) * 0.8
+    fore.quaternion.setFromUnitVectors(up, along.normalize())
+  }
+  setArm(0)
 
   // Head
   ball(head, skin, 0, 0, 0, 0.8, 0.94, 0.8)
   ball(head, skin, 0, -0.3, 0.06, 0.7, 0.64, 0.7)
+  const eyes = []
   for (const side of [-1, 1]) {
     ball(head, skin, side * 0.8, -0.05, -0.02, 0.13, 0.22, 0.16)
-    ball(head, white, side * 0.28, 0.07, 0.7, 0.125, 0.066, 0.07)
-    ball(head, paint('#2a1a12'), side * 0.285, 0.07, 0.752, 0.06, 0.062, 0.03)
-    ball(head, white, side * 0.285 + 0.02, 0.092, 0.781, 0.013, 0.013, 0.008)
+    const eye = new Group()
+    eye.position.set(side * 0.28, 0.07, 0)
+    head.add(eye)
+    eyes.push(eye)
+    ball(eye, white, 0, 0, 0.7, 0.125, 0.066, 0.07)
+    ball(eye, paint('#2a1a12'), side * 0.005, 0, 0.752, 0.06, 0.062, 0.03)
+    ball(eye, white, side * 0.005 + 0.02, 0.022, 0.781, 0.013, 0.013, 0.008)
     limb(head, hair, [side * 0.18, 0.135, 0.76], [side * 0.39, 0.118, 0.7], 0.014)
     limb(head, hair, [side * 0.15, 0.3, 0.755], [side * 0.29, 0.325, 0.71], 0.032)
     limb(head, hair, [side * 0.29, 0.325, 0.71], [side * 0.43, 0.265, 0.655], 0.026)
@@ -116,5 +150,5 @@ export function makePerson() {
   // Small features would cast ragged shadows across the face.
   head.traverse(o => { o.receiveShadow = false })
 
-  return { person, head }
+  return { person, head, legs, eyes, setArm }
 }
