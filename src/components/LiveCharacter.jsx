@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
-const SIZE = 330
+const SIZE = window.innerWidth < 950 ? 300 : 385
 
 /** The 3D character on the page. A still picture shows until he loads, or if he can't. */
-export default function LiveCharacter() {
+export default function LiveCharacter({ talking = false, onWave }) {
   const box = useRef(null)
   const canvas = useRef(null)
   const character = useRef(null)
@@ -44,11 +44,15 @@ export default function LiveCharacter() {
     }
   }, [reduced])
 
+  useEffect(() => {
+    character.current?.talk(talking)
+  }, [talking, live])
+
   return (
     <div ref={box} className={`live-character ${live ? 'is-live' : ''}`} style={{ width: SIZE, height: SIZE }}>
       <img src="/portrait.webp" width="1000" height="1100" alt="3D cartoon of a smiling developer in a green hoodie, round glasses and headphones" loading="lazy" />
       <canvas ref={canvas} aria-hidden="true" />
-      {live && <button type="button" aria-label="Wave to the character" onClick={() => character.current?.greet()} />}
+      {live && <button type="button" aria-label="Hear the introduction again" onClick={() => { character.current?.greet(); onWave?.() }} />}
     </div>
   )
 }

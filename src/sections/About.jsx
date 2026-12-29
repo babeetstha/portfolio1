@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import LiveCharacter from '../components/LiveCharacter'
+import Introduction from '../components/Introduction'
 import Section from '../components/Section'
 import { facts, summary } from '../data'
 
@@ -16,11 +16,10 @@ export default function About() {
   return (
     <Section id="about" title="About">
       <div className="about">
-        <motion.div className="about-text" initial={initial} {...view}>
-          {summary.map(line => <motion.p key={line} variants={row}>{line}</motion.p>)}
-        </motion.div>
         <div>
-          <LiveCharacter />
+          <motion.div className="about-text" initial={initial} {...view}>
+            {summary.map(line => <motion.p key={line} variants={row}>{line}</motion.p>)}
+          </motion.div>
           <motion.dl className="facts" initial={initial} {...view}>
             {facts.map(([label, value]) => (
               <motion.div key={label} variants={row}>
@@ -30,6 +29,7 @@ export default function About() {
             ))}
           </motion.dl>
         </div>
+        <Introduction />
       </div>
     </Section>
   )

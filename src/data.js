@@ -21,6 +21,16 @@ export const summary = [
   "I combine a developer's understanding of how applications use data with a DBA's focus on availability, consistency and speed.",
 ]
 
+// What the character says on the normal page, shown like subtitles.
+export const intro = {
+  greeting: "Hi, I'm Babit",
+  lines: [
+    "I'm a Database Administrator at F1Soft International.",
+    'Before that, I spent 4+ years as a Software Engineer in banking.',
+    'Now I keep databases fast, backed up and in sync.',
+  ],
+}
+
 export const facts = [
   ['Location', 'Kathmandu, Nepal'],
   ['Years of experience', '4+'],

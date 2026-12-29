@@ -55,6 +55,7 @@ export function createBuddy(el, canvas, { reduced }) {
   let gait = 0 // 0 standing, 1 walking
   let facing = 0
   let waveFor = 0
+  let talking = false
   let wave = 0
   let blinkAt = 2
   let strollAt = between(12, 20)
@@ -106,7 +107,7 @@ export function createBuddy(el, canvas, { reduced }) {
       pitch = clamp((gaze[1] - (box.top + box.height * 0.25)) / 700, -0.4, 0.4)
     }
     if (waveFor) [yaw, pitch] = [0, 0]
-    mouth.scale.y = waveFor ? 1 + Math.sin(time * 13) * 0.35 : 1
+    mouth.scale.y = waveFor || talking ? 1 + Math.sin(time * 13) * 0.35 : 1
     const quick = Math.min(1, dt * 5)
     head.rotation.y += (clamp(yaw - facing, -1.05, 1.05) - head.rotation.y) * quick
     head.rotation.x += (pitch - head.rotation.x) * quick
@@ -163,6 +164,10 @@ export function createBuddy(el, canvas, { reduced }) {
       place()
       if (reduced) draw()
       else if (resized) run()
+    },
+    /** Moves his mouth for as long as he is speaking. */
+    talk(on) {
+      talking = on
     },
     greet() {
       if (reduced) return
