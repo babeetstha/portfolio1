@@ -25,13 +25,14 @@ export default function Replication() {
   useEffect(() => {
     const draw = () => {
       const b = box.current.getBoundingClientRect()
+      const k = box.current.offsetWidth / b.width || 1 // undoes a window's opening zoom
       const p = primary.current.getBoundingClientRect()
-      const x1 = p.right - b.left
-      const y1 = p.top + p.height / 2 - b.top
+      const x1 = (p.right - b.left) * k
+      const y1 = (p.top + p.height / 2 - b.top) * k
       nodes.current.forEach((n, i) => {
         const r = n.getBoundingClientRect()
-        const x2 = r.left - b.left
-        const y2 = r.top + r.height / 2 - b.top
+        const x2 = (r.left - b.left) * k
+        const y2 = (r.top + r.height / 2 - b.top) * k
         const mid = (x1 + x2) / 2
         paths.current[i].setAttribute('d', `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`)
       })
@@ -158,7 +159,7 @@ export default function Replication() {
           })}
         </div>
       </div>
-      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up. Or <a href="#play">drive through my career</a>.</figcaption>
+      <figcaption>Select a replica to take it offline, then bring it back and watch it catch up.<span className="to-drive"> Or <a href="#play">drive through my career</a>.</span></figcaption>
     </figure>
   )
 }

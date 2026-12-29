@@ -65,7 +65,7 @@ export default function OnCall({ onPass }) {
   useEffect(() => {
     if (phase !== 'playing') return
     const onKey = e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input, textarea')) return
       const picked = TOOLS[Number(e.key) - 1]
       const index = DB_KEYS.indexOf(e.key.toLowerCase())
       if (picked) setTool(picked.id)

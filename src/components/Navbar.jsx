@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiMonitor, FiX } from 'react-icons/fi'
 import ThemeToggle from './ThemeToggle'
 import { navLinks } from '../data'
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme, toggleTheme, onDesktop }) {
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
 
@@ -33,6 +33,7 @@ export default function Navbar({ theme, toggleTheme }) {
           ))}
         </nav>
         <div className="nav-tools">
+          <button type="button" className="icon-btn" onClick={onDesktop} aria-label="Switch to the desktop" title="Switch to the desktop"><FiMonitor size={18} /></button>
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           <button type="button" className="icon-btn nav-menu" aria-label="Menu" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
             {open ? <FiX size={20} /> : <FiMenu size={20} />}

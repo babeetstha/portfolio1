@@ -227,8 +227,8 @@ kbd { font: 500 .8rem 'Spline Sans Mono Variable', ui-monospace, monospace; colo
 .drive-panel.is-wide { width: min(760px, calc(100% - 32px)); right: 50%; transform: translate(50%, -50%); }
 .drive-panel h2 { font-size: 1.6rem; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; padding-right: 2.5rem; margin-bottom: 1rem; outline: none; }
 .drive-panel h3 { font-size: 1.15rem; font-weight: 700; }
-.drive-panel .facts, .drive-panel .plain { margin: 1rem 0; }
-.drive-panel .facts svg { display: inline; vertical-align: -.12em; margin-right: .35rem; color: var(--amber-text); }
+.drive-panel .facts, .drive-panel .plain, .shift-app .facts { margin: 1rem 0; }
+.drive-panel .facts svg, .shift-app .facts svg { display: inline; vertical-align: -.12em; margin-right: .35rem; color: var(--amber-text); }
 .drive-panel .stack > div { display: block; }
 .drive-panel .stack dd { text-align: left; }
 .drive-panel .plain li { padding: .55rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
